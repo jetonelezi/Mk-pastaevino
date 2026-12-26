@@ -1,7 +1,7 @@
 const WHATSAPP_NUMBER = "38972722060";
 
 const events = [
-  { id: "martes", title: "Martesa" },
+  { id: "martes", title: "Banketi" },
   { id: "fejes", title: "Fejesa" },
   { id: "syneti", title: "Syneti" },
   { id: "babinja", title: "Babinja" },
@@ -82,7 +82,7 @@ function eventIdentityFields() {
 function restaurantFields() {
   return `
     <div class="subsection">
-      <h4>Banketi / Salla e dasmës</h4>
+      <h4>Banketi</h4>
       <div class="package-fields">
         <div class="full-width dynamic-recommendations" data-dynamic-list="restorante">
           <span class="dynamic-title">Propozimi i sallës / restorantit</span>
@@ -159,6 +159,7 @@ function productionFields() {
         ${cameraField("🎥", "Kamer", "kamer")}
         ${cameraField("🏗️", "Kran", "kran")}
         ${cameraField("🧭", "Gimbal", "gimbal")}
+        ${cameraField("🚁", "Dron", "dron")}
       </div>
     </div>`;
 }
@@ -197,7 +198,7 @@ function carFields() {
       <div class="provider-heading company-only"><h4>Vetura_me_qira</h4></div>
       <label class="full-width">
         Zgjidhni veturat
-        ${choiceGrid("veturat", ["Vetura 1", "Vetura 2", "Vetura 3", "Vetura 4"])}
+        ${choiceGrid("veturat", ["Vetura 1 - 100€", "Vetura 2 - 150€", "Vetura 3 - 200€", "Vetura 4 - 300€"], "radio")}
       </label>
     </div>`;
 }
@@ -230,7 +231,7 @@ function organizerFields(includeInvitations = true) {
 function marjaFields() {
   return `
     <div class="subsection">
-      <h4>Vendndodhjet</h4>
+      <h4>Të dhënat e eventit</h4>
       <div class="package-fields">
         <label>
           Data
@@ -249,7 +250,7 @@ function marjaFields() {
 function kanagjegjiFields() {
   return `
     <div class="subsection">
-      <h4>Kanagjegji</h4>
+      <h4>Të dhënat e eventit</h4>
       <div class="package-fields">
         <label>
           Data
@@ -270,7 +271,7 @@ function optionalEvent(title, name, content) {
     <div class="optional-event">
       <label class="optional-event-toggle">
         <input type="checkbox" name="${name}" value="Po" />
-        <span><strong>${title}</strong><small> Zgjidhni vetëm nëse e doni këtë event</small></span>
+        <span><strong>${title}</strong></span>
       </label>
       <div class="optional-event-content">${content}</div>
     </div>`;
@@ -295,10 +296,10 @@ function buildEventFields(eventId) {
         `<div class="subsection"><h4>Tupana</h4><div class="provider-heading company-only"><h4>Tupana_ime</h4></div>` +
         choiceGrid("tupana", ["Tupana 1", "Tupana 2", "Tjetër"]) +
         textField("Opsioni i Tupana", "tupana_tjeter", "Opsioni i dëshiruar", "full-width") + `</div>` +
-        effectsFields(false) + organizerFields(true),
+        effectsFields(false),
     );
     fields += optionalEvent(
-      "Kanagjegji",
+      "Kanagjegji i Nuses",
       "include_kanagjegji",
       kanagjegjiFields() + musicFields() + productionFields() + decorFields() + cakeFields() +
         effectsFields(true) + organizerFields(true) + dancerFields(),
@@ -308,7 +309,7 @@ function buildEventFields(eventId) {
       `<div class="subsection"><h4>Tupana</h4><div class="provider-heading company-only"><h4>Tupana_ime</h4></div>` +
       choiceGrid("tupana", ["Tupana 1", "Tupana 2", "Tjetër"]) +
       textField("Opsioni i Tupana", "tupana_tjeter", "Opsioni i dëshiruar", "full-width") + `</div>` +
-      effectsFields(false) + organizerFields(true);
+      effectsFields(false);
   } else if (eventId === "marja") {
     fields += marjaFields() + musicFields() + productionFields() + decorFields() + effectsFields(false);
   } else if (eventId === "kanagjegji") {
@@ -349,10 +350,8 @@ function renderEventCards() {
 
 function selectEvent(eventId) {
   activeEvent = eventId;
-  const eventTitle = events.find((item) => item.id === eventId)?.title || eventId;
   bookingPackages.innerHTML = `
     <section class="package-accordion open" data-package="${eventId}">
-      <button class="package-toggle" type="button" aria-expanded="true">${eventTitle}</button>
       <div class="package-content">${buildEventFields(eventId)}</div>
     </section>`;
 
@@ -445,7 +444,7 @@ document.getElementById("bookingForm").addEventListener("submit", (event) => {
   const values = (name) => formData.getAll(name).filter(Boolean);
   const section = (label, items) => {
     const found = items.filter((item) => item);
-    if (found.length) lines.push("", label + ":", ...found.map((item) => `• ${item}`));
+    if (found.length) lines.push("", "-----------", label + ":", ...found.map((item) => `• ${item}`));
   };
   const eventTitle = events.find((item) => item.id === activeEvent)?.title || activeEvent;
 
@@ -470,22 +469,26 @@ document.getElementById("bookingForm").addEventListener("submit", (event) => {
     values("restorante").length ? `Opsionet e sallës: ${values("restorante").join(", ")}` : "",
     value("salla_emri") ? `Emri i sallës/restorantit: ${value("salla_emri")}` : "",
     value("restorante_tjera") ? `Restorante të tjera: ${value("restorante_tjera")}` : "",
-    value("mysafire_eventit") ? `Mysafirë: ${value("mysafire_eventit")}` : "",
+    value("mysafire_eventit") ? `Mysafirë: ${value("mysafire_eventit")}` : "",A
     value("data_banketit") ? `Data e banketit: ${value("data_banketit")}` : "",
     value("ora_banketit") ? `Ora e banketit: ${value("ora_banketit")}` : "",
   ]);
-  section("Vendndodhja e natës", [
-    value("nata_data") ? `Data: ${value("nata_data")}` : "",
-    value("nata_ora") ? `Ora: ${value("nata_ora")}` : "",
-    values("vend_nate").length ? `Zgjedhja: ${values("vend_nate").join(", ")}` : "",
-    value("vendndodhja_nates") ? `Vendndodhja: ${value("vendndodhja_nates")}` : "",
-  ]);
-  section("Vendndodhjet", [
-    value("marja_data") ? `Data: ${value("marja_data")}` : "",
-    value("marja_ora") ? `Ora: ${value("marja_ora")}` : "",
-    value("vendndodhja_dhendrit") ? `Dhëndri: ${value("vendndodhja_dhendrit")}` : "",
-    value("vendndodhja_nuses") ? `Nusa: ${value("vendndodhja_nuses")}` : "",
-  ]);
+  if (activeEvent === "nata" || values("include_nata").length) {
+    section("Nata e Dhëndrrisë", [
+      value("nata_data") ? `Data: ${value("nata_data")}` : "",
+      value("nata_ora") ? `Ora: ${value("nata_ora")}` : "",
+      values("vend_nate").length ? `Zgjedhja: ${values("vend_nate").join(", ")}` : "",
+      value("vendndodhja_nates") ? `Vendndodhja: ${value("vendndodhja_nates")}` : "",
+    ]);
+  }
+  if (activeEvent === "marja" || values("include_marja").length) {
+    section("Marja e Nuses", [
+      value("marja_data") ? `Data: ${value("marja_data")}` : "",
+      value("marja_ora") ? `Ora: ${value("marja_ora")}` : "",
+      value("vendndodhja_dhendrit") ? `Dhëndri: ${value("vendndodhja_dhendrit")}` : "",
+      value("vendndodhja_nuses") ? `Nusa: ${value("vendndodhja_nuses")}` : "",
+    ]);
+  }
   section("Muzika", [
     values("kengetar").length ? `Këngëtar: ${values("kengetar").join(", ")}` : "",
     value("kengetar_tjeter") ? `Opsioni i këngëtarit: ${value("kengetar_tjeter")}` : "",
@@ -499,6 +502,7 @@ document.getElementById("bookingForm").addEventListener("submit", (event) => {
     value("kamer") && value("kamer") !== "0" ? `Kamer: ${value("kamer")}` : "",
     value("kran") && value("kran") !== "0" ? `Kran: ${value("kran")}` : "",
     value("gimbal") && value("gimbal") !== "0" ? `Gimbal: ${value("gimbal")}` : "",
+    value("dron") && value("dron") !== "0" ? `Dron: ${value("dron")}` : "",
   ]);
   section("Dekori", [
     "Kollonat-Dekor",
