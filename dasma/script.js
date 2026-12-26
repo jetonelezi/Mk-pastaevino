@@ -99,7 +99,11 @@ function restaurantFields() {
           <input type="time" name="ora_banketit" />
         </label>
       </div>
-    </div>`;
+    </div>
+    <label class="full-width">
+      Shënime shtesë për Banketin
+      <textarea name="banketi_shenime" rows="3" placeholder="Shënime shtesë për banketin"></textarea>
+    </label>`;
 }
 
 function nataLocationFields() {
@@ -121,16 +125,20 @@ function nataLocationFields() {
         </label>
         ${textField("Vendndodhja e restorantit / shtëpisë", "vendndodhja_nates", "Shkruani adresën ose emrin e vendit", "full-width")}
       </div>
-    </div>`;
+    </div>
+    <label class="full-width">
+      Shënime shtesë për Natën e Dhëndrrisë
+      <textarea name="nata_shenime" rows="3" placeholder="Shënime shtesë për natën"></textarea>
+    </label>`;
 }
 
-function musicFields() {
+function musicFields(prefix = "") {
   return `
     <div class="subsection">
       <h4>Muzika</h4>
       <div class="package-fields">
-        ${dynamicRecommendations("Këngëtar - rekomandime", "kengetar", "Emri i këngëtarit")}
-        ${dynamicRecommendations("DJ - rekomandime", "dj", "Emri i DJ-së")}
+        ${dynamicRecommendations("Këngëtar - rekomandime", `${prefix}kengetar`, "Emri i këngëtarit")}
+        ${dynamicRecommendations("DJ - rekomandime", `${prefix}dj`, "Emri i DJ-së")}
       </div>
     </div>`;
 }
@@ -143,7 +151,7 @@ function dancerFields() {
     </div>`;
 }
 
-function productionFields() {
+function productionFields(prefix = "") {
   return `
     <div class="subsection production-brand">
       <div class="production-header">
@@ -155,11 +163,11 @@ function productionFields() {
       </div>
       <p class="provider-fixed">Infinity Production është përzgjedhur automatikisht.</p>
       <div class="camera-grid">
-        ${cameraField("📷", "Foto-Aparat", "foto_aparat")}
-        ${cameraField("🎥", "Kamer", "kamer")}
-        ${cameraField("🏗️", "Kran", "kran")}
-        ${cameraField("🧭", "Gimbal", "gimbal")}
-        ${cameraField("🚁", "Dron", "dron")}
+        ${cameraField("📷", "Foto-Aparat", `${prefix}foto_aparat`)}
+        ${cameraField("🎥", "Kamer", `${prefix}kamer`)}
+        ${cameraField("🏗️", "Kran", `${prefix}kran`)}
+        ${cameraField("🧭", "Gimbal", `${prefix}gimbal`)}
+        ${cameraField("🚁", "Dron", `${prefix}dron`)}
       </div>
     </div>`;
 }
@@ -173,22 +181,22 @@ function cameraField(icon, label, name) {
     </label>`;
 }
 
-function decorFields() {
+function decorFields(prefix = "") {
   return `
     <div class="subsection provider-section">
       <div class="provider-heading">
         <img src="logo/472640366_17894728296158818_395438940033949233_n.jpg" alt="Kollonat Dekor" />
         <div><h4>Kollonat Dekor</h4><a href="https://www.instagram.com/kollonat_dekor/" target="_blank" rel="noopener noreferrer">Instagrami i Kollonat Dekor</a></div>
       </div>
-      ${textField("Çfarë dëshironi për dekorin?", "dekori_propozimi", "Përshkruani stilin, ngjyrat dhe dekorin", "full-width")}
+      ${textField("Çfarë dëshironi për dekorin?", `${prefix}dekori_propozimi`, "Përshkruani stilin, ngjyrat dhe dekorin", "full-width")}
     </div>`;
 }
 
-function cakeFields() {
+function cakeFields(prefix = "") {
   return `
     <div class="subsection provider-section">
       <div class="provider-heading company-only"><h4>Torta_ime</h4></div>
-      ${textField("Çfarë dëshironi për tortën?", "torta_propozimi", "Përshkruani madhësinë, dizajnin dhe shijen", "full-width")}
+      ${textField("Çfarë dëshironi për tortën?", `${prefix}torta_propozimi`, "Përshkruani madhësinë, dizajnin dhe shijen", "full-width")}
     </div>`;
 }
 
@@ -203,15 +211,15 @@ function carFields() {
     </div>`;
 }
 
-function effectsFields(includeLaserAndFluska = true) {
+function effectsFields(includeLaserAndFluska = true, prefix = "") {
   return `
     <div class="subsection provider-section">
       <div class="provider-heading company-only"><h4>Loar-events</h4></div>
       <label class="full-width">
         Zgjidhni efektet
-        ${choiceGrid("efekte", includeLaserAndFluska ? ["Tym", "Laser", "Fluska"] : ["Zerime"])}
+        ${choiceGrid(`${prefix}efekte`, includeLaserAndFluska ? ["Tym", "Laser", "Fluska"] : ["Zerime"])}
       </label>
-      ${includeLaserAndFluska ? "" : textField("Shënim për zerimet", "zerime_propozimi", "Përshkruani zerimet që dëshironi", "full-width")}
+      ${includeLaserAndFluska ? "" : textField("Shënim për zerimet", `${prefix}zerime_propozimi`, "Përshkruani zerimet që dëshironi", "full-width")}
     </div>`;
 }
 
@@ -244,7 +252,12 @@ function marjaFields() {
         ${textField("Vendndodhja e dhëndrit", "vendndodhja_dhendrit", "Shkruani adresën")}
         ${textField("Vendndodhja e nuses", "vendndodhja_nuses", "Shkruani adresën")}
       </div>
-    </div>`;
+    </div>
+    ${carFields()}
+    <label class="full-width">
+      Shënime shtesë për Marjen e Nuses
+      <textarea name="marja_shenime" rows="3" placeholder="Shënime shtesë për këtë event"></textarea>
+    </label>`;
 }
 
 function kanagjegjiFields() {
@@ -263,7 +276,11 @@ function kanagjegjiFields() {
         ${numberField("Numri i mysafirëve", "kanagjegji_mysafire", "P.sh. 100")}
         ${textField("Vendndodhja e eventit", "vendndodhja_kanagjegji", "Shkruani vendndodhjen", "full-width")}
       </div>
-    </div>`;
+    </div>
+    <label class="full-width">
+      Shënime shtesë për Kanagjegjin
+      <textarea name="kanagjegji_shenime" rows="3" placeholder="Shënime shtesë për Kanagjegjin"></textarea>
+    </label>`;
 }
 
 function optionalEvent(title, name, content) {
@@ -282,40 +299,40 @@ function buildEventFields(eventId) {
   let fields = eventIdentityFields();
 
   if (eventId === "martes") {
-    fields += restaurantFields() + musicFields() + productionFields() + decorFields() + cakeFields() + carFields() +
+    fields += restaurantFields() + musicFields() + productionFields() + decorFields() + cakeFields() +
       effectsFields(true) + organizerFields(true) + dancerFields();
     fields += optionalEvent(
       "Marja e Nuses",
       "include_marja",
-      marjaFields() + musicFields() + productionFields() + decorFields() + effectsFields(false),
+      marjaFields() + musicFields("marja_") + productionFields("marja_") + decorFields("marja_") + effectsFields(false, "marja_"),
     );
     fields += optionalEvent(
       "Nata e Dhëndrrisë",
       "include_nata",
-      nataLocationFields() + musicFields() + productionFields() + decorFields() +
+      nataLocationFields() + musicFields("nata_") + productionFields("nata_") + decorFields("nata_") +
         `<div class="subsection"><h4>Tupana</h4><div class="provider-heading company-only"><h4>Tupana_ime</h4></div>` +
         choiceGrid("tupana", ["Tupana 1", "Tupana 2", "Tjetër"]) +
         textField("Opsioni i Tupana", "tupana_tjeter", "Opsioni i dëshiruar", "full-width") + `</div>` +
-        effectsFields(false),
+        effectsFields(false, "nata_"),
     );
     fields += optionalEvent(
       "Kanagjegji i Nuses",
       "include_kanagjegji",
-      kanagjegjiFields() + musicFields() + productionFields() + decorFields() + cakeFields() +
-        effectsFields(true) + organizerFields(true) + dancerFields(),
+      kanagjegjiFields() + musicFields("kanagjegji_") + productionFields("kanagjegji_") + decorFields("kanagjegji_") + cakeFields("kanagjegji_") +
+        effectsFields(true, "kanagjegji_") + organizerFields(true) + dancerFields(),
     );
   } else if (eventId === "nata") {
-    fields += nataLocationFields() + musicFields() + productionFields() + decorFields() +
+    fields += nataLocationFields() + musicFields("nata_") + productionFields("nata_") + decorFields("nata_") +
       `<div class="subsection"><h4>Tupana</h4><div class="provider-heading company-only"><h4>Tupana_ime</h4></div>` +
       choiceGrid("tupana", ["Tupana 1", "Tupana 2", "Tjetër"]) +
       textField("Opsioni i Tupana", "tupana_tjeter", "Opsioni i dëshiruar", "full-width") + `</div>` +
-      effectsFields(false);
+      effectsFields(false, "nata_");
   } else if (eventId === "marja") {
-    fields += marjaFields() + musicFields() + productionFields() + decorFields() + effectsFields(false);
+    fields += marjaFields() + musicFields("marja_") + productionFields("marja_") + decorFields("marja_") + effectsFields(false, "marja_");
   } else if (eventId === "kanagjegji") {
     fields += kanagjegjiFields() +
-      musicFields() + productionFields() + decorFields() + cakeFields() +
-      effectsFields(true) + organizerFields(true) + dancerFields();
+      musicFields("kanagjegji_") + productionFields("kanagjegji_") + decorFields("kanagjegji_") + cakeFields("kanagjegji_") +
+      effectsFields(true, "kanagjegji_") + organizerFields(true) + dancerFields();
   } else {
     fields += restaurantFields();
   }
@@ -462,95 +479,93 @@ document.getElementById("bookingForm").addEventListener("submit", (event) => {
   section("Të dhënat e eventit", [
     value("emri_dhendrit") ? `Emri i dhëndrit: ${value("emri_dhendrit")}` : "",
     value("emri_nuses") ? `Emri i nuses: ${value("emri_nuses")}` : "",
-    value("kontakt_eventit") ? `Numri i kontaktit: ${value("kontakt_eventit")}` : "",
     values("audienca").length ? `Eventi: ${values("audienca").join(", ")}` : "",
   ]);
-  section("Banketi / Salla", [
-    values("restorante").length ? `Opsionet e sallës: ${values("restorante").join(", ")}` : "",
-    value("salla_emri") ? `Emri i sallës/restorantit: ${value("salla_emri")}` : "",
-    value("restorante_tjera") ? `Restorante të tjera: ${value("restorante_tjera")}` : "",
-    value("mysafire_eventit") ? `Mysafirë: ${value("mysafire_eventit")}` : "",
-    value("data_banketit") ? `Data e banketit: ${value("data_banketit")}` : "",
-    value("ora_banketit") ? `Ora e banketit: ${value("ora_banketit")}` : "",
-  ]);
-  if (activeEvent === "nata" || values("include_nata").length) {
-    section("Nata e Dhëndrrisë", [
-      value("nata_data") ? `Data: ${value("nata_data")}` : "",
-      value("nata_ora") ? `Ora: ${value("nata_ora")}` : "",
-      values("vend_nate").length ? `Zgjedhja: ${values("vend_nate").join(", ")}` : "",
-      value("vendndodhja_nates") ? `Vendndodhja: ${value("vendndodhja_nates")}` : "",
+  
+  if (activeEvent === "martes" || ["fejes", "syneti", "babinja"].includes(activeEvent)) {
+    section("Banketi", [
+      value("data_banketit") ? `Data: ${value("data_banketit")}` : "",
+      value("ora_banketit") ? `Ora: ${value("ora_banketit")}` : "",
+      values("restorante").length ? `Opsionet e sallës:\n${values("restorante").map((item) => `• ${item}`).join("\n")}` : "",
+      value("mysafire_eventit") ? `Mysafirë: ${value("mysafire_eventit")}` : "",
+      values("kengetar").length ? `Këngëtarë:\n${values("kengetar").map((item) => `• ${item}`).join("\n")}` : "",
+      values("dj").length ? `DJ:\n${values("dj").map((item) => `• ${item}`).join("\n")}` : "",
+      value("foto_aparat") && value("foto_aparat") !== "0" ? `Foto-Aparat: ${value("foto_aparat")}` : "",
+      value("kamer") && value("kamer") !== "0" ? `Kamer: ${value("kamer")}` : "",
+      value("kran") && value("kran") !== "0" ? `Kran: ${value("kran")}` : "",
+      value("gimbal") && value("gimbal") !== "0" ? `Gimbal: ${value("gimbal")}` : "",
+      value("dron") && value("dron") !== "0" ? `Dron: ${value("dron")}` : "",
+      value("dekori_propozimi") ? `Dekori: ${value("dekori_propozimi")}` : "",
+      values("efekte").length ? `Efekte:\n${values("efekte").map((item) => `• ${item}`).join("\n")}` : "",
+      value("torta_propozimi") ? `Torta: ${value("torta_propozimi")}` : "",
+      values("valltar").length ? `Valltarë:\n${values("valltar").map((item) => `• ${item}`).join("\n")}` : "",
+      values("organizator").length ? `Organizator: ${values("organizator").join(", ")}` : "",
+      values("ftesa").length ? `Ftesa: ${values("ftesa").join(", ")}` : "",
+      value("ftesa_sasi") ? `Sasia e ftesave: ${value("ftesa_sasi")}` : "",
+      value("banketi_shenime") ? `Shënime: ${value("banketi_shenime")}` : "",
     ]);
   }
+
   if (activeEvent === "marja" || values("include_marja").length) {
     section("Marja e Nuses", [
       value("marja_data") ? `Data: ${value("marja_data")}` : "",
       value("marja_ora") ? `Ora: ${value("marja_ora")}` : "",
-      value("vendndodhja_dhendrit") ? `Dhëndri: ${value("vendndodhja_dhendrit")}` : "",
-      value("vendndodhja_nuses") ? `Nusa: ${value("vendndodhja_nuses")}` : "",
+      value("vendndodhja_dhendrit") ? `Vendndodhja e dhëndrit: ${value("vendndodhja_dhendrit")}` : "",
+      value("vendndodhja_nuses") ? `Vendndodhja e nuses: ${value("vendndodhja_nuses")}` : "",
+      values("veturat").length ? `Vetura: ${values("veturat").join(", ")}` : "",
+      values("marja_kengetar").length ? `Këngëtarë:\n${values("marja_kengetar").map((item) => `• ${item}`).join("\n")}` : "",
+      values("marja_dj").length ? `DJ:\n${values("marja_dj").map((item) => `• ${item}`).join("\n")}` : "",
+      value("marja_foto_aparat") && value("marja_foto_aparat") !== "0" ? `Foto-Aparat: ${value("marja_foto_aparat")}` : "",
+      value("marja_kamer") && value("marja_kamer") !== "0" ? `Kamer: ${value("marja_kamer")}` : "",
+      value("marja_kran") && value("marja_kran") !== "0" ? `Kran: ${value("marja_kran")}` : "",
+      value("marja_gimbal") && value("marja_gimbal") !== "0" ? `Gimbal: ${value("marja_gimbal")}` : "",
+      value("marja_dron") && value("marja_dron") !== "0" ? `Dron: ${value("marja_dron")}` : "",
+      value("marja_dekori_propozimi") ? `Dekori: ${value("marja_dekori_propozimi")}` : "",
+      values("marja_efekte").length ? `Efekte:\n${values("marja_efekte").map((item) => `• ${item}`).join("\n")}` : "",
+      value("marja_shenime") ? `Shënime: ${value("marja_shenime")}` : "",
     ]);
   }
-  section("Muzika", [
-    values("kengetar").length ? `Këngëtar: ${values("kengetar").join(", ")}` : "",
-    value("kengetar_tjeter") ? `Opsioni i këngëtarit: ${value("kengetar_tjeter")}` : "",
-    values("dj").length ? `DJ: ${values("dj").join(", ")}` : "",
-    value("dj_tjeter") ? `Opsioni i DJ-së: ${value("dj_tjeter")}` : "",
-  ]);
-  section("Produksioni i incizimeve", [
-    "Infinity Production",
-    "www.infinity-production.com",
-    value("foto_aparat") && value("foto_aparat") !== "0" ? `Foto-Aparat: ${value("foto_aparat")}` : "",
-    value("kamer") && value("kamer") !== "0" ? `Kamer: ${value("kamer")}` : "",
-    value("kran") && value("kran") !== "0" ? `Kran: ${value("kran")}` : "",
-    value("gimbal") && value("gimbal") !== "0" ? `Gimbal: ${value("gimbal")}` : "",
-    value("dron") && value("dron") !== "0" ? `Dron: ${value("dron")}` : "",
-  ]);
-  section("Dekori", [
-    "Kollonat-Dekor",
-    "https://www.instagram.com/kollonat_dekor/",
-    value("dekori_propozimi") ? `Propozimi: ${value("dekori_propozimi")}` : "",
-  ]);
-  section("Torta e dasmës", [
-    "Torta_ime",
-    value("torta_propozimi") ? `Propozimi: ${value("torta_propozimi")}` : "",
-  ]);
-  section("Vetura me qira", [
-    "Vetura_me_qira",
-    values("veturat").length ? `Zgjedhja: ${values("veturat").join(", ")}` : "",
-    value("vetura_tjeter") ? `Marka/modeli: ${value("vetura_tjeter")}` : "",
-  ]);
-  section("Efekte", [
-    "Loar-events",
-    values("efekte").length ? `Zgjedhja: ${values("efekte").join(", ")}` : "",
-    value("zerime_propozimi") ? `Zerime: ${value("zerime_propozimi")}` : "",
-  ]);
-  section("Valltarë", [
-    values("valltar").length ? `Zgjedhja: ${values("valltar").join(", ")}` : "",
-    value("valltar_tjeter") ? `Opsioni: ${value("valltar_tjeter")}` : "",
-  ]);
-  section("Tupana", [
-    "Tupana_ime",
-    values("tupana").length ? `Zgjedhja: ${values("tupana").join(", ")}` : "",
-    value("tupana_tjeter") ? `Opsioni: ${value("tupana_tjeter")}` : "",
-  ]);
-  section("Organizimi", [
-    values("organizator").length ? `Organizator: ${values("organizator").join(", ")}` : "",
-    values("ftesa").length ? `Ftesa: ${values("ftesa").join(", ")}` : "",
-    value("ftesa_sasi") ? `Sasia e ftesave: ${value("ftesa_sasi")}` : "",
-  ]);
 
-  if (value("vendndodhja_kanagjegji")) {
-    section("Lokacioni i Kanagjegjit", [`Vendndodhja: ${value("vendndodhja_kanagjegji")}`]);
+  if (activeEvent === "nata" || values("include_nata").length) {
+    section("Nata e Dhëndrrisë", [
+      value("nata_data") ? `Data: ${value("nata_data")}` : "",
+      value("nata_ora") ? `Ora: ${value("nata_ora")}` : "",
+      values("vend_nate").length ? `Vendndodhja: ${values("vend_nate").join(", ")}` : "",
+      value("vendndodhja_nates") ? `Detajet e vendit: ${value("vendndodhja_nates")}` : "",
+      values("nata_kengetar").length ? `Këngëtarë:\n${values("nata_kengetar").map((item) => `• ${item}`).join("\n")}` : "",
+      values("nata_dj").length ? `DJ:\n${values("nata_dj").map((item) => `• ${item}`).join("\n")}` : "",
+      value("nata_foto_aparat") && value("nata_foto_aparat") !== "0" ? `Foto-Aparat: ${value("nata_foto_aparat")}` : "",
+      value("nata_kamer") && value("nata_kamer") !== "0" ? `Kamer: ${value("nata_kamer")}` : "",
+      value("nata_kran") && value("nata_kran") !== "0" ? `Kran: ${value("nata_kran")}` : "",
+      value("nata_gimbal") && value("nata_gimbal") !== "0" ? `Gimbal: ${value("nata_gimbal")}` : "",
+      value("nata_dron") && value("nata_dron") !== "0" ? `Dron: ${value("nata_dron")}` : "",
+      value("nata_dekori_propozimi") ? `Dekori: ${value("nata_dekori_propozimi")}` : "",
+      values("tupana").length ? `Tupana:\n${values("tupana").map((item) => `• ${item}`).join("\n")}` : "",
+      value("tupana_tjeter") ? `Opsioni i Tupana: ${value("tupana_tjeter")}` : "",
+      values("nata_efekte").length ? `Efekte:\n${values("nata_efekte").map((item) => `• ${item}`).join("\n")}` : "",
+      value("nata_shenime") ? `Shënime: ${value("nata_shenime")}` : "",
+    ]);
   }
-  section("Evente shtesë të zgjedhura", [
-    values("include_marja").length ? "Marja e Nuses" : "",
-    values("include_nata").length ? "Nata e Dhëndrrisë" : "",
-    values("include_kanagjegji").length ? "Kanagjegji" : "",
-  ]);
-  section("Kanagjegji", [
-    value("kanagjegji_data") ? `Data: ${value("kanagjegji_data")}` : "",
-    value("kanagjegji_ora") ? `Ora: ${value("kanagjegji_ora")}` : "",
-    value("kanagjegji_mysafire") ? `Mysafirë: ${value("kanagjegji_mysafire")}` : "",
-  ]);
+
+  if (activeEvent === "kanagjegji" || values("include_kanagjegji").length) {
+    section("Kanagjegji", [
+      value("kanagjegji_data") ? `Data: ${value("kanagjegji_data")}` : "",
+      value("kanagjegji_ora") ? `Ora: ${value("kanagjegji_ora")}` : "",
+      value("kanagjegji_mysafire") ? `Mysafirë: ${value("kanagjegji_mysafire")}` : "",
+      value("vendndodhja_kanagjegji") ? `Vendndodhja: ${value("vendndodhja_kanagjegji")}` : "",
+      values("kanagjegji_kengetar").length ? `Këngëtarë:\n${values("kanagjegji_kengetar").map((item) => `• ${item}`).join("\n")}` : "",
+      values("kanagjegji_dj").length ? `DJ:\n${values("kanagjegji_dj").map((item) => `• ${item}`).join("\n")}` : "",
+      value("kanagjegji_foto_aparat") && value("kanagjegji_foto_aparat") !== "0" ? `Foto-Aparat: ${value("kanagjegji_foto_aparat")}` : "",
+      value("kanagjegji_kamer") && value("kanagjegji_kamer") !== "0" ? `Kamer: ${value("kanagjegji_kamer")}` : "",
+      value("kanagjegji_kran") && value("kanagjegji_kran") !== "0" ? `Kran: ${value("kanagjegji_kran")}` : "",
+      value("kanagjegji_gimbal") && value("kanagjegji_gimbal") !== "0" ? `Gimbal: ${value("kanagjegji_gimbal")}` : "",
+      value("kanagjegji_dron") && value("kanagjegji_dron") !== "0" ? `Dron: ${value("kanagjegji_dron")}` : "",
+      value("kanagjegji_dekori_propozimi") ? `Dekori: ${value("kanagjegji_dekori_propozimi")}` : "",
+      value("kanagjegji_torta_propozimi") ? `Torta: ${value("kanagjegji_torta_propozimi")}` : "",
+      values("valltar").length ? `Valltarë:\n${values("valltar").map((item) => `• ${item}`).join("\n")}` : "",
+      value("kanagjegji_shenime") ? `Shënime: ${value("kanagjegji_shenime")}` : "",
+    ]);
+  }
   if (shenime) {
     lines.push("", `Shënime shtesë: ${shenime}`);
   }
