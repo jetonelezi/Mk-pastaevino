@@ -124,13 +124,13 @@ function nataLocationFields() {
     </div>`;
 }
 
-function musicFields(prefix = "") {
+function musicFields(prefix = "", includeDj = true) {
   return `
     <div class="subsection">
       <h4>Muzika</h4>
       <div class="package-fields">
         ${dynamicRecommendations("Këngëtar - rekomandime", `${prefix}kengetar`, "Emri i këngëtarit")}
-        ${dynamicRecommendations("DJ - rekomandime", `${prefix}dj`, "Emri i DJ-së")}
+        ${includeDj ? dynamicRecommendations("DJ - rekomandime", `${prefix}dj`, "Emri i DJ-së") : ""}
       </div>
     </div>`;
 }
@@ -188,6 +188,7 @@ function cakeFields(prefix = "") {
   return `
     <div class="subsection provider-section">
       <div class="provider-heading company-only"><h4>Torta_ime</h4></div>
+      ${radioCards(`${prefix}torta_deshira`, ["Po, dua tortë", "Jo, nuk dua tortë"])}
       ${textField("Çfarë dëshironi për tortën?", `${prefix}torta_propozimi`, "Përshkruani madhësinë, dizajnin dhe shijen", "full-width")}
     </div>`;
 }
@@ -207,6 +208,7 @@ function effectsFields(includeLaserAndFluska = true, prefix = "") {
   return `
     <div class="subsection provider-section">
       <div class="provider-heading company-only"><h4>Loar-events</h4></div>
+      ${radioCards(`${prefix}efekte_deshira`, ["Po, dua efektet", "Jo, nuk dua efektet"])}
       <label class="full-width">
         Zgjidhni efektet
         ${choiceGrid(`${prefix}efekte`, includeLaserAndFluska ? ["Tym", "Laser", "Fluska"] : ["Zerime"])}
@@ -297,41 +299,39 @@ function buildEventFields(eventId) {
     fields += optionalEvent(
       "Marja e Nuses",
       "include_marja",
-      marjaFields() + musicFields("marja_") + productionFields("marja_") + decorFields("marja_") +
+      marjaFields() + musicFields("marja_", false) + productionFields("marja_") + decorFields("marja_") +
         effectsFields(false, "marja_") +
         categoryNotes("Shënime shtesë për Marjen e Nuses", "marja_shenime", "Shënime shtesë për këtë event"),
     );
     fields += optionalEvent(
       "Nata e Dhëndrrisë",
       "include_nata",
-      nataLocationFields() + musicFields("nata_") + productionFields("nata_") + decorFields("nata_") +
+      nataLocationFields() + musicFields("nata_", false) + productionFields("nata_") + decorFields("nata_") +
         `<div class="subsection"><h4>Tupana</h4><div class="provider-heading company-only"><h4>Tupana_ime</h4></div>` +
-        choiceGrid("tupana", ["Tupana 1", "Tupana 2", "Tjetër"]) +
-        textField("Opsioni i Tupana", "tupana_tjeter", "Opsioni i dëshiruar", "full-width") + `</div>` +
+        radioCards("tupana", ["Po, dua Tupana", "Jo, nuk dua Tupana"]) + `</div>` +
         effectsFields(false, "nata_") +
         categoryNotes("Shënime shtesë për Natën e Dhëndrrisë", "nata_shenime", "Shënime shtesë për natën"),
     );
     fields += optionalEvent(
       "Kanagjegji i Nuses",
       "include_kanagjegji",
-      kanagjegjiFields() + musicFields("kanagjegji_") + productionFields("kanagjegji_") + decorFields("kanagjegji_") + cakeFields("kanagjegji_") +
+      kanagjegjiFields() + musicFields("kanagjegji_", false) + productionFields("kanagjegji_") + decorFields("kanagjegji_") + cakeFields("kanagjegji_") +
         effectsFields(true, "kanagjegji_") + organizerFields(true) + dancerFields() +
         categoryNotes("Shënime shtesë për Kanagjegjin", "kanagjegji_shenime", "Shënime shtesë për Kanagjegjin"),
     );
   } else if (eventId === "nata") {
-    fields += nataLocationFields() + musicFields("nata_") + productionFields("nata_") + decorFields("nata_") +
+    fields += nataLocationFields() + musicFields("nata_", false) + productionFields("nata_") + decorFields("nata_") +
       `<div class="subsection"><h4>Tupana</h4><div class="provider-heading company-only"><h4>Tupana_ime</h4></div>` +
-      choiceGrid("tupana", ["Tupana 1", "Tupana 2", "Tjetër"]) +
-      textField("Opsioni i Tupana", "tupana_tjeter", "Opsioni i dëshiruar", "full-width") + `</div>` +
+      radioCards("tupana", ["Po, dua Tupana", "Jo, nuk dua Tupana"]) + `</div>` +
       effectsFields(false, "nata_") +
       categoryNotes("Shënime shtesë për Natën e Dhëndrrisë", "nata_shenime", "Shënime shtesë për natën");
   } else if (eventId === "marja") {
-    fields += marjaFields() + musicFields("marja_") + productionFields("marja_") + decorFields("marja_") +
+    fields += marjaFields() + musicFields("marja_", false) + productionFields("marja_") + decorFields("marja_") +
       effectsFields(false, "marja_") +
       categoryNotes("Shënime shtesë për Marjen e Nuses", "marja_shenime", "Shënime shtesë për këtë event");
   } else if (eventId === "kanagjegji") {
     fields += kanagjegjiFields() +
-      musicFields("kanagjegji_") + productionFields("kanagjegji_") + decorFields("kanagjegji_") + cakeFields("kanagjegji_") +
+      musicFields("kanagjegji_", false) + productionFields("kanagjegji_") + decorFields("kanagjegji_") + cakeFields("kanagjegji_") +
       effectsFields(true, "kanagjegji_") + organizerFields(true) + dancerFields() +
       categoryNotes("Shënime shtesë për Kanagjegjin", "kanagjegji_shenime", "Shënime shtesë për Kanagjegjin");
   } else {
@@ -497,8 +497,10 @@ document.getElementById("bookingForm").addEventListener("submit", (event) => {
       value("gimbal") && value("gimbal") !== "0" ? `Gimbal: ${value("gimbal")}` : "",
       value("dron") && value("dron") !== "0" ? `Dron: ${value("dron")}` : "",
       value("dekori_propozimi") ? `Dekori: ${value("dekori_propozimi")}` : "",
+      values("efekte_deshira").length ? `Efektet: ${values("efekte_deshira").join(", ")}` : "",
       values("efekte").length ? `Efekte:\n${values("efekte").map((item) => `• ${item}`).join("\n")}` : "",
       value("torta_propozimi") ? `Torta: ${value("torta_propozimi")}` : "",
+      values("torta_deshira").length ? `Torta: ${values("torta_deshira").join(", ")}` : "",
       values("valltar").length ? `Valltarë:\n${values("valltar").map((item) => `• ${item}`).join("\n")}` : "",
       values("organizator").length ? `Organizator: ${values("organizator").join(", ")}` : "",
       values("ftesa").length ? `Ftesa: ${values("ftesa").join(", ")}` : "",
@@ -522,6 +524,7 @@ document.getElementById("bookingForm").addEventListener("submit", (event) => {
       value("marja_gimbal") && value("marja_gimbal") !== "0" ? `Gimbal: ${value("marja_gimbal")}` : "",
       value("marja_dron") && value("marja_dron") !== "0" ? `Dron: ${value("marja_dron")}` : "",
       value("marja_dekori_propozimi") ? `Dekori: ${value("marja_dekori_propozimi")}` : "",
+      values("marja_efekte_deshira").length ? `Efektet: ${values("marja_efekte_deshira").join(", ")}` : "",
       values("marja_efekte").length ? `Efekte:\n${values("marja_efekte").map((item) => `• ${item}`).join("\n")}` : "",
       value("marja_shenime") ? `Shënime: ${value("marja_shenime")}` : "",
     ]);
@@ -541,8 +544,8 @@ document.getElementById("bookingForm").addEventListener("submit", (event) => {
       value("nata_gimbal") && value("nata_gimbal") !== "0" ? `Gimbal: ${value("nata_gimbal")}` : "",
       value("nata_dron") && value("nata_dron") !== "0" ? `Dron: ${value("nata_dron")}` : "",
       value("nata_dekori_propozimi") ? `Dekori: ${value("nata_dekori_propozimi")}` : "",
-      values("tupana").length ? `Tupana:\n${values("tupana").map((item) => `• ${item}`).join("\n")}` : "",
-      value("tupana_tjeter") ? `Opsioni i Tupana: ${value("tupana_tjeter")}` : "",
+      values("tupana").length ? `Tupana: ${values("tupana").join(", ")}` : "",
+      values("nata_efekte_deshira").length ? `Efektet: ${values("nata_efekte_deshira").join(", ")}` : "",
       values("nata_efekte").length ? `Efekte:\n${values("nata_efekte").map((item) => `• ${item}`).join("\n")}` : "",
       value("nata_shenime") ? `Shënime: ${value("nata_shenime")}` : "",
     ]);
@@ -563,6 +566,8 @@ document.getElementById("bookingForm").addEventListener("submit", (event) => {
       value("kanagjegji_dron") && value("kanagjegji_dron") !== "0" ? `Dron: ${value("kanagjegji_dron")}` : "",
       value("kanagjegji_dekori_propozimi") ? `Dekori: ${value("kanagjegji_dekori_propozimi")}` : "",
       value("kanagjegji_torta_propozimi") ? `Torta: ${value("kanagjegji_torta_propozimi")}` : "",
+      values("kanagjegji_torta_deshira").length ? `Torta: ${values("kanagjegji_torta_deshira").join(", ")}` : "",
+      values("kanagjegji_efekte_deshira").length ? `Efektet: ${values("kanagjegji_efekte_deshira").join(", ")}` : "",
       values("valltar").length ? `Valltarë:\n${values("valltar").map((item) => `• ${item}`).join("\n")}` : "",
       value("kanagjegji_shenime") ? `Shënime: ${value("kanagjegji_shenime")}` : "",
     ]);
