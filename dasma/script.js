@@ -99,11 +99,7 @@ function restaurantFields() {
           <input type="time" name="ora_banketit" />
         </label>
       </div>
-    </div>
-    <label class="full-width">
-      Shënime shtesë për Banketin
-      <textarea name="banketi_shenime" rows="3" placeholder="Shënime shtesë për banketin"></textarea>
-    </label>`;
+    </div>`;
 }
 
 function nataLocationFields() {
@@ -125,11 +121,7 @@ function nataLocationFields() {
         </label>
         ${textField("Vendndodhja e restorantit / shtëpisë", "vendndodhja_nates", "Shkruani adresën ose emrin e vendit", "full-width")}
       </div>
-    </div>
-    <label class="full-width">
-      Shënime shtesë për Natën e Dhëndrrisë
-      <textarea name="nata_shenime" rows="3" placeholder="Shënime shtesë për natën"></textarea>
-    </label>`;
+    </div>`;
 }
 
 function musicFields(prefix = "") {
@@ -253,11 +245,7 @@ function marjaFields() {
         ${textField("Vendndodhja e nuses", "vendndodhja_nuses", "Shkruani adresën")}
       </div>
     </div>
-    ${carFields()}
-    <label class="full-width">
-      Shënime shtesë për Marjen e Nuses
-      <textarea name="marja_shenime" rows="3" placeholder="Shënime shtesë për këtë event"></textarea>
-    </label>`;
+    ${carFields()}`;
 }
 
 function kanagjegjiFields() {
@@ -276,10 +264,14 @@ function kanagjegjiFields() {
         ${numberField("Numri i mysafirëve", "kanagjegji_mysafire", "P.sh. 100")}
         ${textField("Vendndodhja e eventit", "vendndodhja_kanagjegji", "Shkruani vendndodhjen", "full-width")}
       </div>
-    </div>
+    </div>`;
+}
+
+function categoryNotes(label, name, placeholder) {
+  return `
     <label class="full-width">
-      Shënime shtesë për Kanagjegjin
-      <textarea name="kanagjegji_shenime" rows="3" placeholder="Shënime shtesë për Kanagjegjin"></textarea>
+      ${label}
+      <textarea name="${name}" rows="3" placeholder="${placeholder}"></textarea>
     </label>`;
 }
 
@@ -300,11 +292,14 @@ function buildEventFields(eventId) {
 
   if (eventId === "martes") {
     fields += restaurantFields() + musicFields() + productionFields() + decorFields() + cakeFields() +
-      effectsFields(true) + organizerFields(true) + dancerFields();
+      effectsFields(true) + organizerFields(true) + dancerFields() +
+      categoryNotes("Shënime shtesë për Banketin", "banketi_shenime", "Shënime shtesë për banketin");
     fields += optionalEvent(
       "Marja e Nuses",
       "include_marja",
-      marjaFields() + musicFields("marja_") + productionFields("marja_") + decorFields("marja_") + effectsFields(false, "marja_"),
+      marjaFields() + musicFields("marja_") + productionFields("marja_") + decorFields("marja_") +
+        effectsFields(false, "marja_") +
+        categoryNotes("Shënime shtesë për Marjen e Nuses", "marja_shenime", "Shënime shtesë për këtë event"),
     );
     fields += optionalEvent(
       "Nata e Dhëndrrisë",
@@ -313,26 +308,32 @@ function buildEventFields(eventId) {
         `<div class="subsection"><h4>Tupana</h4><div class="provider-heading company-only"><h4>Tupana_ime</h4></div>` +
         choiceGrid("tupana", ["Tupana 1", "Tupana 2", "Tjetër"]) +
         textField("Opsioni i Tupana", "tupana_tjeter", "Opsioni i dëshiruar", "full-width") + `</div>` +
-        effectsFields(false, "nata_"),
+        effectsFields(false, "nata_") +
+        categoryNotes("Shënime shtesë për Natën e Dhëndrrisë", "nata_shenime", "Shënime shtesë për natën"),
     );
     fields += optionalEvent(
       "Kanagjegji i Nuses",
       "include_kanagjegji",
       kanagjegjiFields() + musicFields("kanagjegji_") + productionFields("kanagjegji_") + decorFields("kanagjegji_") + cakeFields("kanagjegji_") +
-        effectsFields(true, "kanagjegji_") + organizerFields(true) + dancerFields(),
+        effectsFields(true, "kanagjegji_") + organizerFields(true) + dancerFields() +
+        categoryNotes("Shënime shtesë për Kanagjegjin", "kanagjegji_shenime", "Shënime shtesë për Kanagjegjin"),
     );
   } else if (eventId === "nata") {
     fields += nataLocationFields() + musicFields("nata_") + productionFields("nata_") + decorFields("nata_") +
       `<div class="subsection"><h4>Tupana</h4><div class="provider-heading company-only"><h4>Tupana_ime</h4></div>` +
       choiceGrid("tupana", ["Tupana 1", "Tupana 2", "Tjetër"]) +
       textField("Opsioni i Tupana", "tupana_tjeter", "Opsioni i dëshiruar", "full-width") + `</div>` +
-      effectsFields(false, "nata_");
+      effectsFields(false, "nata_") +
+      categoryNotes("Shënime shtesë për Natën e Dhëndrrisë", "nata_shenime", "Shënime shtesë për natën");
   } else if (eventId === "marja") {
-    fields += marjaFields() + musicFields("marja_") + productionFields("marja_") + decorFields("marja_") + effectsFields(false, "marja_");
+    fields += marjaFields() + musicFields("marja_") + productionFields("marja_") + decorFields("marja_") +
+      effectsFields(false, "marja_") +
+      categoryNotes("Shënime shtesë për Marjen e Nuses", "marja_shenime", "Shënime shtesë për këtë event");
   } else if (eventId === "kanagjegji") {
     fields += kanagjegjiFields() +
       musicFields("kanagjegji_") + productionFields("kanagjegji_") + decorFields("kanagjegji_") + cakeFields("kanagjegji_") +
-      effectsFields(true, "kanagjegji_") + organizerFields(true) + dancerFields();
+      effectsFields(true, "kanagjegji_") + organizerFields(true) + dancerFields() +
+      categoryNotes("Shënime shtesë për Kanagjegjin", "kanagjegji_shenime", "Shënime shtesë për Kanagjegjin");
   } else {
     fields += restaurantFields();
   }
