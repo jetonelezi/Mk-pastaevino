@@ -39,6 +39,22 @@ function textField(label, name, placeholder = "", options = "") {
   </label>`;
 }
 
+function dynamicField(name, placeholder) {
+  return `
+    <label class="dynamic-field">
+      <input type="text" name="${name}" placeholder="${placeholder}" />
+    </label>`;
+}
+
+function dynamicRecommendations(title, name, placeholder, initialCount = 1) {
+  return `
+    <div class="full-width dynamic-recommendations" data-dynamic-list="${name}">
+      <span class="dynamic-title">${title}</span>
+      ${Array.from({ length: initialCount }, () => dynamicField(name, placeholder)).join("")}
+      <button type="button" class="add-option-btn" data-add-option="${name}">+ Shto një opsion tjetër</button>
+    </div>`;
+}
+
 function numberField(label, name, placeholder = "", min = "1") {
   return `<label>
     ${label}
@@ -54,7 +70,6 @@ function eventIdentityFields() {
       <div class="package-fields">
         ${textField("Emri i Dhëndrit", "emri_dhendrit", "Shkruani emrin")}
         ${textField("Emri i Nuses", "emri_nuses", "Shkruani emrin")}
-        ${textField("Numri i kontaktit", "kontakt_eventit", "+389...")}
         ${["martes", "nata"].includes(activeEvent) ? `
           <label class="full-width">
             Eventi
@@ -69,12 +84,11 @@ function restaurantFields() {
     <div class="subsection">
       <h4>Banketi / Salla e dasmës</h4>
       <div class="package-fields">
-        <label class="full-width">
-          Propozimi i sallës / restorantit
-          ${choiceGrid("restorante", ["Opsioni 1", "Opsioni 2", "Opsioni 3", "Tjetër"])}
-        </label>
-        ${textField("Emri i restorantit / salla", "salla_emri", "Shkruani restorantin ose sallën")}
-        ${textField("Opsione të tjera restorantesh", "restorante_tjera", "Shtoni restorante të tjera")}
+        <div class="full-width dynamic-recommendations" data-dynamic-list="restorante">
+          <span class="dynamic-title">Propozimi i sallës / restorantit</span>
+          ${dynamicField("restorante", "Emri i restorantit ose sallës")}
+          <button type="button" class="add-option-btn" data-add-option="restorante">+ Shto një opsion tjetër</button>
+        </div>
         ${numberField("Numri i mysafirëve", "mysafire_eventit", "P.sh. 300")}
         <label class="full-width">
           Data e banketit
@@ -93,12 +107,19 @@ function nataLocationFields() {
     <div class="subsection">
       <h4>Vendndodhja e natës</h4>
       <div class="package-fields">
+        <label>
+          Data
+          <input type="date" name="nata_data" />
+        </label>
+        <label>
+          Ora
+          <input type="time" name="nata_ora" />
+        </label>
         <label class="full-width">
           Zgjidhni vendin
           ${radioCards("vend_nate", ["Restorant", "Shtëpi"])}
         </label>
         ${textField("Vendndodhja e restorantit / shtëpisë", "vendndodhja_nates", "Shkruani adresën ose emrin e vendit", "full-width")}
-        ${numberField("Numri i mysafirëve", "mysafire_nate", "P.sh. 150")}
       </div>
     </div>`;
 }
@@ -108,16 +129,8 @@ function musicFields() {
     <div class="subsection">
       <h4>Muzika</h4>
       <div class="package-fields">
-        <label class="full-width">
-          Këngëtar
-          ${choiceGrid("kengetar", ["Këngëtar 1", "Këngëtar 2", "Këngëtar 3", "Tjetër"])}
-        </label>
-        ${textField("Emri i këngëtarit / opsion tjetër", "kengetar_tjeter", "Opsioni i dëshiruar")}
-        <label class="full-width">
-          DJ
-          ${choiceGrid("dj", ["DJ 1", "DJ 2", "DJ 3", "Tjetër"])}
-        </label>
-        ${textField("Opsioni i DJ-së", "dj_tjeter", "Emri i DJ-së")}
+        ${dynamicRecommendations("Këngëtar - rekomandime", "kengetar", "Emri i këngëtarit")}
+        ${dynamicRecommendations("DJ - rekomandime", "dj", "Emri i DJ-së")}
       </div>
     </div>`;
 }
@@ -126,8 +139,7 @@ function dancerFields() {
   return `
     <div class="subsection">
       <h4>Valltarë</h4>
-      ${choiceGrid("valltar", ["Valltar 1", "Valltar 2", "Tjetër"])}
-      ${textField("Emri i valltarit / opsion tjetër", "valltar_tjeter", "Opsioni i dëshiruar")}
+      ${dynamicRecommendations("Opsionet e valltarëve", "valltar", "Emri i valltarit", 3)}
     </div>`;
 }
 
@@ -185,9 +197,8 @@ function carFields() {
       <div class="provider-heading company-only"><h4>Vetura_me_qira</h4></div>
       <label class="full-width">
         Zgjidhni veturat
-        ${choiceGrid("veturat", ["Vetura 1", "Vetura 2", "Vetura 3", "Tjetër"])}
+        ${choiceGrid("veturat", ["Vetura 1", "Vetura 2", "Vetura 3", "Vetura 4"])}
       </label>
-      ${textField("Marka / modeli i dëshiruar", "vetura_tjeter", "Opsioni i dëshiruar", "full-width")}
     </div>`;
 }
 
@@ -221,9 +232,47 @@ function marjaFields() {
     <div class="subsection">
       <h4>Vendndodhjet</h4>
       <div class="package-fields">
+        <label>
+          Data
+          <input type="date" name="marja_data" />
+        </label>
+        <label>
+          Ora
+          <input type="time" name="marja_ora" />
+        </label>
         ${textField("Vendndodhja e dhëndrit", "vendndodhja_dhendrit", "Shkruani adresën")}
         ${textField("Vendndodhja e nuses", "vendndodhja_nuses", "Shkruani adresën")}
       </div>
+    </div>`;
+}
+
+function kanagjegjiFields() {
+  return `
+    <div class="subsection">
+      <h4>Kanagjegji</h4>
+      <div class="package-fields">
+        <label>
+          Data
+          <input type="date" name="kanagjegji_data" />
+        </label>
+        <label>
+          Ora
+          <input type="time" name="kanagjegji_ora" />
+        </label>
+        ${numberField("Numri i mysafirëve", "kanagjegji_mysafire", "P.sh. 100")}
+        ${textField("Vendndodhja e eventit", "vendndodhja_kanagjegji", "Shkruani vendndodhjen", "full-width")}
+      </div>
+    </div>`;
+}
+
+function optionalEvent(title, name, content) {
+  return `
+    <div class="optional-event">
+      <label class="optional-event-toggle">
+        <input type="checkbox" name="${name}" value="Po" />
+        <span><strong>${title}</strong><small> Zgjidhni vetëm nëse e doni këtë event</small></span>
+      </label>
+      <div class="optional-event-content">${content}</div>
     </div>`;
 }
 
@@ -234,6 +283,26 @@ function buildEventFields(eventId) {
   if (eventId === "martes") {
     fields += restaurantFields() + musicFields() + productionFields() + decorFields() + cakeFields() + carFields() +
       effectsFields(true) + organizerFields(true) + dancerFields();
+    fields += optionalEvent(
+      "Marja e Nuses",
+      "include_marja",
+      marjaFields() + musicFields() + productionFields() + decorFields() + effectsFields(false),
+    );
+    fields += optionalEvent(
+      "Nata e Dhëndrrisë",
+      "include_nata",
+      nataLocationFields() + musicFields() + productionFields() + decorFields() +
+        `<div class="subsection"><h4>Tupana</h4><div class="provider-heading company-only"><h4>Tupana_ime</h4></div>` +
+        choiceGrid("tupana", ["Tupana 1", "Tupana 2", "Tjetër"]) +
+        textField("Opsioni i Tupana", "tupana_tjeter", "Opsioni i dëshiruar", "full-width") + `</div>` +
+        effectsFields(false) + organizerFields(true),
+    );
+    fields += optionalEvent(
+      "Kanagjegji",
+      "include_kanagjegji",
+      kanagjegjiFields() + musicFields() + productionFields() + decorFields() + cakeFields() +
+        effectsFields(true) + organizerFields(true) + dancerFields(),
+    );
   } else if (eventId === "nata") {
     fields += nataLocationFields() + musicFields() + productionFields() + decorFields() +
       `<div class="subsection"><h4>Tupana</h4><div class="provider-heading company-only"><h4>Tupana_ime</h4></div>` +
@@ -241,16 +310,13 @@ function buildEventFields(eventId) {
       textField("Opsioni i Tupana", "tupana_tjeter", "Opsioni i dëshiruar", "full-width") + `</div>` +
       effectsFields(false) + organizerFields(true);
   } else if (eventId === "marja") {
-    fields += marjaFields() + musicFields() + productionFields() + decorFields() + cakeFields() +
-      effectsFields(false) + organizerFields(false);
+    fields += marjaFields() + musicFields() + productionFields() + decorFields() + effectsFields(false);
   } else if (eventId === "kanagjegji") {
-    fields += restaurantFields().replace("Banketi / Salla e dasmës", "Lokacioni i Kanagjegjit") +
-      textField("Vendndodhja e eventit", "vendndodhja_kanagjegji", "Shkruani vendndodhjen", "full-width") +
+    fields += kanagjegjiFields() +
       musicFields() + productionFields() + decorFields() + cakeFields() +
-      carFields() + effectsFields(true) + organizerFields(true) + dancerFields();
+      effectsFields(true) + organizerFields(true) + dancerFields();
   } else {
-    fields += restaurantFields() + musicFields() + productionFields() + decorFields() + cakeFields() +
-      carFields() + effectsFields(true) + organizerFields(true) + dancerFields();
+    fields += restaurantFields();
   }
 
   return fields;
@@ -316,6 +382,32 @@ function updateSummary() {
 renderEventCards();
 updateSummary();
 
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-add-option]");
+  if (!button) return;
+
+  const name = button.dataset.addOption;
+  const list = button.closest("[data-dynamic-list]");
+  const field = document.createElement("label");
+  field.className = "dynamic-field";
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.name = name;
+  input.placeholder =
+    name === "restorante"
+      ? "Emri i restorantit ose sallës"
+      : name === "kengetar"
+        ? "Emri i këngëtarit"
+        : name === "dj"
+          ? "Emri i DJ-së"
+          : "Emri i valltarit";
+
+  field.appendChild(input);
+  list.insertBefore(field, button);
+  input.focus();
+});
+
 const navbar = document.querySelector(".navbar");
 window.addEventListener("scroll", () => {
   navbar.classList.toggle("scrolled", window.scrollY > 20);
@@ -359,9 +451,6 @@ document.getElementById("bookingForm").addEventListener("submit", (event) => {
 
   const emri = value("emri");
   const telefoni = value("telefoni");
-  const data = value("data");
-  const ora = value("ora");
-  const mysafire = value("mysafire");
   const shenime = value("shenime");
   const lines = [
     "Përshëndetje! Dëshiroj të kërkoj një ofertë për eventin tim.",
@@ -370,10 +459,6 @@ document.getElementById("bookingForm").addEventListener("submit", (event) => {
     `Numri i kontaktit: ${telefoni}`,
     `Lloji i eventit: ${eventTitle}`,
   ];
-
-  if (data) lines.push(`Data e dasmës: ${data}`);
-  if (ora) lines.push(`Ora e eventit: ${ora}`);
-  if (mysafire) lines.push(`Numri i përafërt i mysafirëve: ${mysafire}`);
 
   section("Të dhënat e eventit", [
     value("emri_dhendrit") ? `Emri i dhëndrit: ${value("emri_dhendrit")}` : "",
@@ -390,11 +475,14 @@ document.getElementById("bookingForm").addEventListener("submit", (event) => {
     value("ora_banketit") ? `Ora e banketit: ${value("ora_banketit")}` : "",
   ]);
   section("Vendndodhja e natës", [
+    value("nata_data") ? `Data: ${value("nata_data")}` : "",
+    value("nata_ora") ? `Ora: ${value("nata_ora")}` : "",
     values("vend_nate").length ? `Zgjedhja: ${values("vend_nate").join(", ")}` : "",
     value("vendndodhja_nates") ? `Vendndodhja: ${value("vendndodhja_nates")}` : "",
-    value("mysafire_nate") ? `Mysafirë: ${value("mysafire_nate")}` : "",
   ]);
   section("Vendndodhjet", [
+    value("marja_data") ? `Data: ${value("marja_data")}` : "",
+    value("marja_ora") ? `Ora: ${value("marja_ora")}` : "",
     value("vendndodhja_dhendrit") ? `Dhëndri: ${value("vendndodhja_dhendrit")}` : "",
     value("vendndodhja_nuses") ? `Nusa: ${value("vendndodhja_nuses")}` : "",
   ]);
@@ -449,6 +537,16 @@ document.getElementById("bookingForm").addEventListener("submit", (event) => {
   if (value("vendndodhja_kanagjegji")) {
     section("Lokacioni i Kanagjegjit", [`Vendndodhja: ${value("vendndodhja_kanagjegji")}`]);
   }
+  section("Evente shtesë të zgjedhura", [
+    values("include_marja").length ? "Marja e Nuses" : "",
+    values("include_nata").length ? "Nata e Dhëndrrisë" : "",
+    values("include_kanagjegji").length ? "Kanagjegji" : "",
+  ]);
+  section("Kanagjegji", [
+    value("kanagjegji_data") ? `Data: ${value("kanagjegji_data")}` : "",
+    value("kanagjegji_ora") ? `Ora: ${value("kanagjegji_ora")}` : "",
+    value("kanagjegji_mysafire") ? `Mysafirë: ${value("kanagjegji_mysafire")}` : "",
+  ]);
   if (shenime) {
     lines.push("", `Shënime shtesë: ${shenime}`);
   }
