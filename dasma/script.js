@@ -469,7 +469,7 @@ document.getElementById("bookingForm").addEventListener("submit", (event) => {
     values("restorante").length ? `Opsionet e sallës: ${values("restorante").join(", ")}` : "",
     value("salla_emri") ? `Emri i sallës/restorantit: ${value("salla_emri")}` : "",
     value("restorante_tjera") ? `Restorante të tjera: ${value("restorante_tjera")}` : "",
-    value("mysafire_eventit") ? `Mysafirë: ${value("mysafire_eventit")}` : "",A
+    value("mysafire_eventit") ? `Mysafirë: ${value("mysafire_eventit")}` : "",
     value("data_banketit") ? `Data e banketit: ${value("data_banketit")}` : "",
     value("ora_banketit") ? `Ora e banketit: ${value("ora_banketit")}` : "",
   ]);
