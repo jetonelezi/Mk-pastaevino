@@ -1,1 +1,179 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dasma Ime – organizim dhe menaxhim i plotë i dasmave në Tetovë dhe rrethinë."
+    />
+    <title>Dasma Ime | Tetovë</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar" id="faqja">
+      <div class="container nav-inner">
+        <a class="brand" href="#faqja" aria-label="Dasma Ime – kryefaqja">
+          <span class="brand-name">Dasma Ime</span>
+          <span class="brand-place">Tetovë</span>
+        </a>
 
+        <button class="menu-toggle" type="button" aria-label="Hap menynë" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav-links" aria-label="Navigimi kryesor">
+          <a href="#sherbimet">Shërbimet</a>
+          <a href="#si-funksionon">Si funksionon</a>
+          <a href="#rezervo">Rezervo</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+
+        <a class="btn btn-gold nav-cta" href="#rezervo">Rezervo Tani</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <p class="eyebrow">Planifikim i përsosur · Kujdes i plotë</p>
+          <h1>Dasma Ime</h1>
+          <p class="hero-subtitle">Tetovë — Gjithçka që ju nevojitet për dasmën e ëndrrave, në një vend.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#sherbimet">Shiko Shërbimet</a>
+            <a class="btn btn-outline-light" href="#rezervo">Krijo Rezervimin</a>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#sherbimet" aria-label="Shko te shërbimet">↓</a>
+      </section>
+
+      <section class="services section" id="sherbimet">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow eyebrow-dark">Shërbimet tona</p>
+            <h2>Paketat e dasmës</h2>
+            <p>Zgjidhni paketa dhe opsione për çdo moment të ditës së dasmës.</p>
+          </div>
+          <div class="package-grid" id="packageGrid"></div>
+        </div>
+      </section>
+
+      <section class="how section" id="si-funksionon">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow eyebrow-dark">Si funksionon</p>
+            <h2>Planifikoni në tre hapa të thjeshtë</h2>
+          </div>
+          <div class="steps">
+            <article>
+              <span>01</span>
+              <h3>Zgjidhni shërbimet</h3>
+              <p>Shihni ofertën tonë dhe shtoni në rezervim vetëm atë që ju nevojitet.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Dërgoni kërkesën</h3>
+              <p>Plotësoni të dhënat tuaja dhe dërgojeni automatikisht në WhatsApp.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Lëreni në duart tona</h3>
+              <p>Ekipa jonë do të koordinojë çdo detaj për ditën tuaj të veçantë.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking section" id="rezervo">
+        <div class="container booking-layout">
+          <div class="booking-intro">
+            <p class="eyebrow eyebrow-dark">Krijoni rezervimin</p>
+            <h2>Na tregoni për ditën tuaj</h2>
+            <p>Plotësoni formularin dhe ekipi ynë do t'ju kontaktojë për të finalizuar detajet.</p>
+            <div class="booking-summary" id="bookingSummary"></div>
+          </div>
+
+          <form class="booking-form" id="bookingForm">
+            <div class="form-grid">
+              <div class="full-width event-type-block">
+                <h3>Lloji i eventit</h3>
+                <p>Zgjidhni ngjarjen për të hapur formularin e duhur.</p>
+                <div class="event-type-grid" id="eventTypeGrid"></div>
+              </div>
+
+              <label class="full-width">
+                Emri dhe Mbiemri
+                <input type="text" name="emri" placeholder="P.sh. Ana Berisha" required />
+              </label>
+              <label class="full-width">
+                Numri i Kontaktit
+                <input type="tel" name="telefoni" placeholder="+389..." required />
+              </label>
+              <label>
+                Data e Dasmës
+                <input type="date" name="data" required />
+              </label>
+              <label>
+                Ora e Eventit
+                <input type="time" name="ora" required />
+              </label>
+              <label class="full-width">
+                Numri i përafërt i mysafirëve
+                <input type="number" name="mysafire" min="1" placeholder="P.sh. 300" required />
+              </label>
+
+              <div class="full-width package-options">
+                <div class="package-options-heading">
+                  <h3>Zgjidhni paketat</h3>
+                  <p>Hapni një paketë dhe përcaktoni shërbimet që dëshironi.</p>
+                </div>
+                <div id="bookingPackages"></div>
+              </div>
+
+              <label>
+                Shënime shtesë
+                <textarea name="shenime" rows="4" placeholder="Na tregoni më shumë për pritjen tuaj..."></textarea>
+              </label>
+            </div>
+            <button class="btn btn-gold submit-btn" type="submit">
+              Dërgo Kërkesën në WhatsApp
+              <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="kontakt">
+      <div class="container footer-inner">
+        <div>
+          <a class="footer-brand" href="#faqja">Dasma Ime <small>– Tetovë</small></a>
+          <p>Platformë për organizimin dhe menaxhimin e plotë të dasmës.</p>
+        </div>
+        <div class="footer-contact">
+          <span>Kontakti</span>
+          <a href="tel:+38900000000">+389 00 000 000</a>
+          <a href="mailto:info@dasmaime.mk">info@dasmaime.mk</a>
+        </div>
+        <p class="copyright">© 2026 Dasma Ime. Të gjitha të drejtat e rezervuara.</p>
+      </div>
+    </footer>
+
+    <div class="floating-bar" id="floatingBar" aria-live="polite">
+      <div>
+        <span class="floating-count" id="floatingCount">0</span>
+        <span id="floatingText">shërbime të zgjedhura</span>
+      </div>
+      <a href="#rezervo">Rezervo</a>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
