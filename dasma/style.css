@@ -573,40 +573,8 @@ textarea {
   overflow: hidden;
 }
 
-.package-toggle {
-  width: 100%;
-  min-height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 0;
-  padding: 0 14px;
-  color: var(--dark);
-  background: transparent;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.package-toggle::after {
-  content: "+";
-  color: var(--gold-dark);
-  font-size: 20px;
-  font-weight: 400;
-}
-
-.package-accordion.open .package-toggle::after {
-  content: "−";
-}
-
 .package-content {
-  display: none;
-  border-top: 1px solid var(--line);
   padding: 14px;
-}
-
-.package-accordion.open .package-content {
-  display: block;
 }
 
 .package-fields {
@@ -925,7 +893,7 @@ textarea {
 
 .camera-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
 }
 
@@ -964,6 +932,91 @@ textarea {
   border-bottom: 1px solid var(--line);
   margin-bottom: 12px;
   padding-bottom: 8px;
+}
+
+.optional-event {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  margin-top: 12px;
+  background: #fcfbf8;
+  overflow: hidden;
+}
+
+.optional-event-toggle {
+  min-height: 56px;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 9px !important;
+  padding: 11px 12px;
+  cursor: pointer;
+}
+
+.optional-event-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+}
+
+.optional-event-toggle span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+}
+
+.optional-event-toggle small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.optional-event-content {
+  display: none;
+  border-top: 1px solid var(--line);
+  padding: 12px;
+}
+
+.optional-event:has(.optional-event-toggle input:checked) .optional-event-content {
+  display: block;
+}
+
+.dynamic-recommendations {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dynamic-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dynamic-field {
+  display: block;
+  width: 100%;
+}
+
+.dynamic-field input {
+  width: 100%;
+}
+
+.add-option-btn {
+  width: fit-content;
+  min-height: 38px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  padding: 7px 12px;
+  color: var(--gold-dark);
+  background: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-option-btn:hover {
+  color: var(--white);
+  background: var(--gold);
 }
 
 @media (max-width: 980px) {
